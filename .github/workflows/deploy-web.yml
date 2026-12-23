@@ -126,12 +126,12 @@ jobs:
             [[ -n "${!name}" ]] || { echo "::error::$name is not set in the environment $WIO_ENVIRONMENT (plan 080 section 4)"; exit 1; }
           done
           [[ "$WIO_WEB_ORIGIN" == https://* && "$WIO_API_URL" == https://* ]] || { echo "::error::WIO_WEB_ORIGIN and WIO_API_URL must be https"; exit 1; }
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         if: needs.resolve.outputs.mode == 'deploy'
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: env.WIO_WEB_BROWSER_CHECKS == 'true'
         with:
           node-version: 22
